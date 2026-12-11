@@ -27,14 +27,14 @@ Use one shared repository. The repository owner creates `main` with `pom.xml`, `
 
 | Contributor | Branch | Responsibility | Files |
 |---|---|---|---|
-| Member 1 — Physics/OOP | `feat/physics-oop-core` | OOP hierarchy and black-hole/particle model | `src/main/java/com/eventhorizon/core/` |
+| Member 1 — UI/integration | `feat/simulator-hud-theory` | Simulator screen, controls, theory, app entry | `src/main/java/com/eventhorizon/ui/` |
 | Member 2 — Landing screen | `feat/hoop-start-screen` | Animated intro and hoop interaction | `src/main/java/com/eventhorizon/intro/` |
-| Member 3 — UI/integration | `feat/simulator-hud-theory` | Simulator screen, controls, theory, app entry | `src/main/java/com/eventhorizon/ui/` |
+| Member 3 — Physics/OOP | `feat/physics-oop-core` | OOP hierarchy and black-hole/particle model | `src/main/java/com/eventhorizon/core/` |
 
 ### Suggested merge order
-1. Member 1 PR (core classes)
+1. Member 3 PR (core classes)
 2. Member 2 PR (landing screen)
-3. Member 3 PR (uses the core and intro classes; integrate last)
+3. Member 1 PR (uses the core and intro classes; integrate last)
 
 ### Git commands
 The owner initializes and pushes the base project:
@@ -56,6 +56,6 @@ git push -u origin YOUR-BRANCH
 Open a Pull Request from that branch into `main`. Do not all work directly on `main`.
 
 ## Team member ownership
-- **Member 1:** may edit only `core/` (and add tests for core if desired).
+- **Member 1:** owns `ui/` and integration. Coordinate interface changes with Members 2 and 3 before changing their packages.
 - **Member 2:** may edit only `intro/`; the constructor callback `Runnable onEnterSimulator` is the agreed connection to the simulator.
-- **Member 3:** owns `ui/` and integration. Coordinate interface changes with Members 1 and 2 before changing their packages.
+- **Member 3:** may edit only `core/` (and add tests for core if desired).
